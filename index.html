@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KR건설㈜ | 변화·환경·신뢰의 시설물유지관리 전문기업</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans KR & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        kr: {
+                            navy: '#0A1E3F',    // KR건설 신뢰의 딥 네이비
+                            blue: '#0284C7',    // KR 로고 포인트 블루
+                            cyan: '#06B6D4',    // 친환경 시안
+                            amber: '#D97706',   // 강조 앰버
+                            light: '#F8FAFC',   // 배경색
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #0A1E3F; border-radius: 4px; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(10, 30, 63, 0.80), rgba(10, 30, 63, 0.72)), url('https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) {
+            .hero-bg { background-attachment: scroll; }
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-kr-blue selection:text-white">
+
+    <!-- 헤더 / 네비게이션 바 -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 로고 -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 bg-gradient-to-br from-kr-blue to-kr-navy border border-white/20 rounded-lg flex items-center justify-center shadow-lg">
+                        <span class="text-white font-black text-lg tracking-tighter">KR</span>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-xl font-black tracking-tight">KR건설㈜</span>
+                        <span class="text-[10px] tracking-widest opacity-80 font-medium">KR INDUSTRY Co., Ltd.</span>
+                    </div>
+                </a>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="hidden lg:flex items-center space-x-7 font-medium text-sm">
+                    <a href="#about" class="hover:text-cyan-300 transition-colors">회사소개</a>
+                    <a href="#certs" class="hover:text-cyan-300 transition-colors">관련서류·인증</a>
+                    <a href="#technicians" class="hover:text-cyan-300 transition-colors">기술인력</a>
+                    <a href="#patents" class="hover:text-cyan-300 transition-colors">특허·공법</a>
+                    <a href="#safety" class="hover:text-cyan-300 transition-colors">안전진단·특수분야</a>
+                    <a href="#performance" class="hover:text-cyan-300 transition-colors">공사실적(42건)</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-kr-blue hover:bg-sky-600 text-white rounded-lg font-semibold transition-all shadow-md">상담·문의</a>
+                </nav>
+
+                <!-- 모바일 메뉴 버튼 -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-white/10 focus:outline-none" aria-label="메뉴 열기">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- 모바일 드롭다운 메뉴 -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-kr-navy border-t border-white/10 shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-1 text-base font-medium">
+                <a href="#about" class="mobile-link block px-3 py-3 rounded-md hover:bg-white/10">회사소개</a>
+                <a href="#certs" class="mobile-link block px-3 py-3 rounded-md hover:bg-white/10">관련서류·인증</a>
+                <a href="#technicians" class="mobile-link block px-3 py-3 rounded-md hover:bg-white/10">기술인력 보유현황</a>
+                <a href="#patents" class="mobile-link block px-3 py-3 rounded-md hover:bg-white/10">특허·핵심공법</a>
+                <a href="#safety" class="mobile-link block px-3 py-3 rounded-md hover:bg-white/10">안전진단·내진·해양항만</a>
+                <a href="#performance" class="mobile-link block px-3 py-3 rounded-md hover:bg-white/10">공사실적 (2019~2020)</a>
+                <a href="#contact" class="mobile-link block px-3 py-3 mt-4 text-center bg-kr-blue text-white rounded-lg font-semibold">상담·문의</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 히어로 섹션 -->
+    <section class="hero-bg min-h-screen flex items-center justify-center text-white pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-cyan-300 text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    SINCE 2019 · 케이알건설 주식회사 (KR CONSTRUCTION)
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight mb-6">
+                    최고의 품질과 기술력으로<br>
+                    <span class="text-sky-400">안전한 내일</span>을 지켜갑니다
+                </h1>
+                <p class="text-lg sm:text-xl text-slate-200 font-light leading-relaxed mb-10 max-w-2xl">
+                    KR건설㈜은 <strong class="text-white font-semibold">변화·환경·신뢰</strong>를 핵심 가치로 시설물유지관리, 교량 동조 인상(MCS), 친환경 단면·표면보수(KRM), 친환경 중방식 도장(KRS), 레이저 세정(KRS-C) 특허 기술을 보유한 전문 건설기업입니다.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#patents" class="inline-flex items-center justify-center px-8 py-4 bg-kr-blue hover:bg-sky-600 text-white font-bold rounded-xl transition-all shadow-lg">
+                        5대 특허·핵심공법 보기
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
+                    <a href="#performance" class="inline-flex items-center justify-center px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-bold rounded-xl transition-all">
+                        연도별 공사실적 (42건)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 01. 회사소개 (대표인사말, 비전, 연혁) -->
+    <section id="about" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-kr-blue font-bold tracking-wider uppercase text-sm">01 · Company Profile</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-kr-navy mt-2">회사 소개</h2>
+            </div>
+
+            <!-- 대표이사 인사말 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center mb-24">
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden shadow-2xl border border-slate-100 relative">
+                        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/0A1E3F/FFFFFF?text=KR+Construction'"
+                             alt="KR건설 대표 인사말" class="w-full h-[380px] object-cover">
+                        <div class="bg-kr-navy text-white p-5">
+                            <div class="text-xs text-sky-300 font-semibold">케이알건설 주식회사</div>
+                            <div class="text-xl font-bold mt-0.5">대표이사 김양진</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-kr-navy mb-6 leading-snug">
+                        안녕하십니까?<br>케이알건설 대표이사 <span class="text-kr-blue">김양진</span>입니다.
+                    </h3>
+                    <div class="space-y-4 text-slate-600 leading-relaxed text-sm sm:text-base">
+                        <p>
+                            케이알건설은 <strong>2019년 창업</strong> 이래 꾸준하게 성장 중이며 항상 최고의 품질과 기술력으로 기초를 탄탄하게 다져왔습니다. 이러한 탄탄함을 바탕으로 <strong>시설물유지보수업</strong>에서 두각을 나타내는 기업입니다.
+                        </p>
+                        <p>
+                            항상 고객분들에게 최고의 품질과 최고의 만족감을 선사하기 위하여 불철주야 노력하고 더욱더 발전하고 있습니다. 또한 많은 임직원들이 노력하여 회사 자체의 분위기도 활기차고 좋은 근무환경을 위하여 노력하고 있습니다.
+                        </p>
+                        <p>
+                            저희 회사는 더욱더 견고해지기 위하여 기존의 기술을 보강하며, 새로운 사업에도 도전하는 기업입니다. 이 모든 결과와 쌓아온 노력은 모두 근무하셨던 임직원분들과 저희 케이알건설을 이용해 주신 많은 고객분들 덕이라고 항상 감사하게 생각합니다.
+                        </p>
+                        <p class="font-semibold text-kr-navy">
+                            앞으로도 현재 상황에 만족하지 않고 최고가 되기 위하여 노력하며, 항상 최선을 다하여 많은 분들에게 좋은 기업으로 남을 수 있도록 나아가겠습니다. 감사합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISION & 핵심가치 -->
+            <div class="bg-kr-light rounded-3xl p-8 sm:p-12 border border-slate-200/70 mb-24">
+                <div class="text-center mb-10">
+                    <span class="text-kr-blue font-bold tracking-wider uppercase text-xs">VISION</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-kr-navy mt-1">변화 · 환경 · 신뢰</h3>
+                    <p class="text-slate-600 text-sm sm:text-base mt-2">케이알건설㈜은 변화, 환경, 신뢰를 핵심 가치로 여기는 기업입니다.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-sky-400 to-kr-blue text-white flex items-center justify-center font-black text-lg shadow-md">변화</div>
+                        <h4 class="font-bold text-kr-navy text-lg mb-2">Innovation</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">항상 그 자리에 머물지 않고 첨단 기술 개발을 위해 끊임없이 도전합니다.</p>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center font-black text-lg shadow-md">환경</div>
+                        <h4 class="font-bold text-kr-navy text-lg mb-2">Environment</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">자연과 함께 할 수 있는 친환경 기술과 쾌적한 공간을 위해 최선을 다합니다.</p>
+                    </div>
+                    <div class="bg-white p-7 rounded-2xl shadow-sm border border-slate-100 text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-kr-navy to-slate-700 text-white flex items-center justify-center font-black text-lg shadow-md">신뢰</div>
+                        <h4 class="font-bold text-kr-navy text-lg mb-2">Trust</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">상호존중, 상생성장을 위해 기본과 원칙, 소통을 중시합니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 연혁 (2018~2020) -->
+            <div>
+                <h3 class="text-2xl font-extrabold text-kr-navy mb-8 text-center">주요 연혁</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- 2020 -->
+                    <div class="bg-white border-t-4 border-kr-blue rounded-2xl p-6 shadow-md">
+                        <div class="text-3xl font-black text-kr-blue mb-5">2020</div>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li><span class="font-bold text-kr-navy mr-2">12.</span>친환경 선박용 냉난방 시스템 특허출원 (제10-2020-0168106호)</li>
+                            <li><span class="font-bold text-kr-navy mr-2">05.</span>벤처기업 등록 (제20200109308호) / 기업부설연구소 인정 (제2020112954호)</li>
+                            <li><span class="font-bold text-kr-navy mr-2">04.</span>친환경 중방식용 수용성 도장재 및 스프레이형 도장방법 특허출원</li>
+                            <li><span class="font-bold text-kr-navy mr-2">04.</span>강 교량의 녹 또는 페인트 제거방법 특허출원</li>
+                            <li><span class="font-bold text-kr-navy mr-2">03.</span>친환경 중방식용 수용성 도장재 특허출원 / 중소기업 확인서 (0010-2020-44578)</li>
+                            <li><span class="font-bold text-kr-navy mr-2">02.</span>금속구조물·창호·온실공사업 등록 (목포2020-07-01)</li>
+                            <li><span class="font-bold text-kr-navy mr-2">01.</span>삼화페인트, ㈜케미우스코리아, ㈜케이알티앤에스 OEM 생산 계약 체결</li>
+                            <li class="pt-2 border-t border-slate-100 text-xs text-slate-500">
+                                · 우레탄 보수재를 이용한 균열보수방법 특허출원 준비중<br>
+                                · 수중보수몰탈을 이용한 구조물 보수방법 특허출원 준비중
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- 2019 -->
+                    <div class="bg-white border-t-4 border-kr-navy rounded-2xl p-6 shadow-md">
+                        <div class="text-3xl font-black text-kr-navy mb-5">2019</div>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li><span class="font-bold text-kr-navy mr-2">03.</span>여성기업 등록 (제0126-2019-01555호)</li>
+                            <li><span class="font-bold text-kr-navy mr-2">03.</span>석면해체제거업 등록 (등록번호 제5740호)</li>
+                            <li><span class="font-bold text-kr-navy mr-2">02.</span>시설물유지관리업 등록 (등록번호 목포2019-29-05)</li>
+                            <li><span class="font-bold text-kr-navy mr-2">01.</span>케이알건설㈜ 창업 (2019년 01월 10일)</li>
+                        </ul>
+                    </div>
+                    <!-- 2018 -->
+                    <div class="bg-white border-t-4 border-slate-400 rounded-2xl p-6 shadow-md">
+                        <div class="text-3xl font-black text-slate-500 mb-5">2018</div>
+                        <ul class="space-y-3 text-sm text-slate-700">
+                            <li><span class="font-bold text-kr-navy mr-2">10.</span>멀티피스톤펌프와 모터 제어를 이용한 교량 동시 인상 시스템 특허출원</li>
+                            <li><span class="font-bold text-kr-navy mr-2">03.</span>컴퓨터 교량 동시 인상 시스템 개발</li>
+                            <li><span class="font-bold text-kr-navy mr-2">03.</span>콘크리트 보호용 도료 조성물 특허출원</li>
+                            <li><span class="font-bold text-kr-navy mr-2">01.</span>용선슬래그를 재활용한 보수재료 및 보수방법 특허출원</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 02. 관련 서류 및 인증 -->
+    <section id="certs" class="py-20 bg-kr-light border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-kr-blue font-bold tracking-wider uppercase text-sm">02 · Certifications</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-kr-navy mt-2">관련 서류 및 기업 인증</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-xs font-bold text-kr-blue mb-1">법인사업자</div>
+                    <h3 class="text-lg font-bold text-kr-navy mb-3">사업자등록증</h3>
+                    <dl class="text-xs text-slate-600 space-y-1.5">
+                        <div><dt class="inline font-semibold text-slate-800">등록번호:</dt> <dd class="inline">744-88-01072</dd></div>
+                        <div><dt class="inline font-semibold text-slate-800">법인등록번호:</dt> <dd class="inline">201111-0055213</dd></div>
+                        <div><dt class="inline font-semibold text-slate-800">개업연월일:</dt> <dd class="inline">2019년 01월 10일</dd></div>
+                        <div><dt class="inline font-semibold text-slate-800">업태:</dt> <dd class="inline">건설업, 도소매, 임대업</dd></div>
+                        <div><dt class="inline font-semibold text-slate-800">종목:</dt> <dd class="inline">시설물유지관리업, 금속구조물·창호·온실공사업, 석면해체제거업, 토목건축자재판매·임대</dd></div>
+                    </dl>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-xs font-bold text-emerald-600 mb-1">기술보증기금 (KIBO)</div>
+                    <h3 class="text-lg font-bold text-kr-navy mb-3">벤처기업 확인서</h3>
+                    <dl class="text-xs text-slate-600 space-y-1.5">
+                        <div><dt class="inline font-semibold text-slate-800">확인번호:</dt> <dd class="inline">제 20200109308호</dd></div>
+                        <div><dt class="inline font-semibold text-slate-800">확인유형:</dt> <dd class="inline">기술평가보증기업(기술보증기금)</dd></div>
+                        <div><dt class="inline font-semibold text-slate-800">유효기간:</dt> <dd class="inline">2020.07.10 ~ 2022.07.09</dd></div>
+                    </dl>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-xs font-bold text-indigo-600 mb-1">R&D 전담 조직</div>
+                    <h3 class="text-lg font-bold text-kr-navy mb-3">기업부설연구소 인정서</h3>
+                    <p class="text-xs text-slate-600 mb-2">인정번호: <span class="font-semibold text-slate-800">제2020112954호</span></p>
+                    <p class="text-xs text-slate-500">지속적인 친환경 보수재 및 특수 공법 연구개발을 수행하고 있습니다.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-xs font-bold text-pink-600 mb-1">공공기관 인증</div>
+                    <h3 class="text-lg font-bold text-kr-navy mb-3">여성기업 확인서</h3>
+                    <p class="text-xs text-slate-600">등록번호: <span class="font-semibold text-slate-800">제0126-2019-01555호</span></p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-xs font-bold text-amber-600 mb-1">공공기관 인증</div>
+                    <h3 class="text-lg font-bold text-kr-navy mb-3">중소기업 확인서</h3>
+                    <p class="text-xs text-slate-600">등록번호: <span class="font-semibold text-slate-800">0010-2020-44578</span></p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="text-xs font-bold text-kr-navy mb-1">수상 이력</div>
+                    <h3 class="text-lg font-bold text-kr-navy mb-3">전라남도 표창장</h3>
+                    <p class="text-xs text-slate-600">우수한 시공 품질과 지역 사회 안전 및 건설산업 발전 기여 공로 인정</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03. 기술인력 보유 현황 -->
+    <section id="technicians" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-kr-blue font-bold tracking-wider uppercase text-sm">03 · Technicians List</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-kr-navy mt-2">기술인력 보유 현황</h2>
+                <p class="text-slate-600 text-sm mt-2">고급·중급·초급 토목 전문 기술진이 현장의 안전과 완벽한 시공을 책임집니다.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                <table class="w-full text-sm text-left text-slate-700">
+                    <thead class="bg-kr-navy text-white text-xs uppercase">
+                        <tr>
+                            <th class="px-5 py-4">직급</th>
+                            <th class="px-5 py-4">성명</th>
+                            <th class="px-5 py-4">종목</th>
+                            <th class="px-5 py-4">자격번호</th>
+                            <th class="px-5 py-4">등급</th>
+                            <th class="px-5 py-4">취득일</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 bg-white">
+                        <tr class="hover:bg-slate-50"><td class="px-5 py-3.5 font-semibold">대표</td><td class="px-5 py-3.5 font-bold text-kr-navy">오상원</td><td class="px-5 py-3.5">토목</td><td class="px-5 py-3.5 font-mono text-xs">G00637254</td><td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">중급</span></td><td class="px-5 py-3.5">2018.02.27</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-5 py-3.5 font-semibold">이사</td><td class="px-5 py-3.5 font-bold text-kr-navy">김홍식</td><td class="px-5 py-3.5">토목</td><td class="px-5 py-3.5 font-mono text-xs">G00236496</td><td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">고급</span></td><td class="px-5 py-3.5">2011.01.28</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-5 py-3.5 font-semibold">이사</td><td class="px-5 py-3.5 font-bold text-kr-navy">정연수</td><td class="px-5 py-3.5">토목</td><td class="px-5 py-3.5 font-mono text-xs">G00467109</td><td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">초급</span></td><td class="px-5 py-3.5">2007.04.06</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-5 py-3.5 font-semibold">부장</td><td class="px-5 py-3.5 font-bold text-kr-navy">옥일화</td><td class="px-5 py-3.5">토목</td><td class="px-5 py-3.5 font-mono text-xs">G00654476</td><td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">중급</span></td><td class="px-5 py-3.5">2019.01.23</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-5 py-3.5 font-semibold">설계팀장</td><td class="px-5 py-3.5 font-bold text-kr-navy">윤준상</td><td class="px-5 py-3.5">토목</td><td class="px-5 py-3.5 font-mono text-xs">G00733846</td><td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800">고급</span></td><td class="px-5 py-3.5">2018.08.28</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-5 py-3.5 font-semibold">시공팀장</td><td class="px-5 py-3.5 font-bold text-kr-navy">김정환</td><td class="px-5 py-3.5">토목</td><td class="px-5 py-3.5 font-mono text-xs">G00749203</td><td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">초급</span></td><td class="px-5 py-3.5">2014.05.23</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-5 py-3.5 font-semibold">과장</td><td class="px-5 py-3.5 font-bold text-kr-navy">조재현</td><td class="px-5 py-3.5">토목</td><td class="px-5 py-3.5 font-mono text-xs">G00712509</td><td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">초급</span></td><td class="px-5 py-3.5">2017.01.03</td></tr>
+                        <tr class="hover:bg-slate-50"><td class="px-5 py-3.5 font-semibold">과장</td><td class="px-5 py-3.5 font-bold text-kr-navy">심재양</td><td class="px-5 py-3.5">토목</td><td class="px-5 py-3.5 font-mono text-xs">G00715503</td><td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">초급</span></td><td class="px-5 py-3.5">2017.02.07</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04. 특허 현황 및 핵심 공법 (탭 UI) -->
+    <section id="patents" class="py-20 lg:py-28 bg-kr-light border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-kr-blue font-bold tracking-wider uppercase text-sm">04 · Patents & Core Technology</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-kr-navy mt-2">특허 기술 보유 현황</h2>
+                <p class="text-slate-600 text-sm mt-2">KR건설㈜만의 독자적인 5대 등록특허 공법과 공인 시험성적서 데이터를 확인하세요.</p>
+            </div>
+
+            <!-- 탭 버튼 -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8" id="patent-tabs">
+                <button data-tab="krm-section" class="patent-tab active px-5 py-3 rounded-xl text-sm font-bold bg-kr-navy text-white shadow-md transition-all">04-1 KRM 단면·표면보수</button>
+                <button data-tab="mcs-section" class="patent-tab px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">04-2 MCS 교량 동조인상</button>
+                <button data-tab="krs-section" class="patent-tab px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">04-3 KRS 친환경 중방식도장</button>
+                <button data-tab="krsc-section" class="patent-tab px-5 py-3 rounded-xl text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">04-4 KRS-C 레이저 세정</button>
+            </div>
+
+            <!-- 탭 콘텐츠: KRM -->
+            <div id="krm-section" class="patent-content bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-slate-200 space-y-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                    <div>
+                        <span class="text-xs font-bold text-kr-blue bg-sky-50 px-3 py-1 rounded-full">특허 제10-1975001호 · 제10-2058597호</span>
+                        <h3 class="text-2xl font-extrabold text-kr-navy mt-2">KRM 콘크리트 단면보수 보강공법 & 표면보수공법</h3>
+                    </div>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    제철산업 부산물인 <strong>용선슬래그와 활성화제 물질</strong>을 융합한 친환경 폴리머 모르타르로 부착·압축·휨강도를 증진시킵니다. 또한 콘크리트 표면에 도포해 이산화탄소, 산성가스, 염소이온 침투를 억제하고 내부 수분을 배출시켜 중성화 및 염해를 방지합니다.
+                </p>
+
+                <!-- 특징 4가지 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl"><div class="font-bold text-kr-navy mb-1">내구성</div><div class="text-xs text-slate-600">동결융해 저항성, 중성화 방지를 통한 내구성 우수</div></div>
+                    <div class="bg-slate-50 p-4 rounded-xl"><div class="font-bold text-kr-navy mb-1">내화학성</div><div class="text-xs text-slate-600">황산염 및 염화물 침투방지로 내화학성 우수</div></div>
+                    <div class="bg-slate-50 p-4 rounded-xl"><div class="font-bold text-kr-navy mb-1">부착성</div><div class="text-xs text-slate-600">부착성 우수 및 수축·팽창이 없어 들뜸 현상 방지</div></div>
+                    <div class="bg-slate-50 p-4 rounded-xl"><div class="font-bold text-kr-navy mb-1">경제성</div><div class="text-xs text-slate-600">시공성이 우수하며 내용 연수 증가로 경제적</div></div>
+                </div>
+
+                <!-- 제품구성 & 시공순서 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="border border-slate-200 rounded-2xl p-5">
+                        <h4 class="font-bold text-kr-navy mb-3">KRM System 제품 구성</h4>
+                        <ul class="space-y-2.5 text-sm text-slate-600">
+                            <li><strong class="text-kr-blue">KRM-100 (알칼리 회복제):</strong> PH10 이상 고알칼리성, 중성화된 콘크리트 내부 침투 회복</li>
+                            <li><strong class="text-kr-blue">KRM-200 (프라이머):</strong> 부착강도 1N/mm² 이상, 모체와의 접착력 증대</li>
+                            <li><strong class="text-kr-blue">KRM-300 (중성화 방지제):</strong> 염해·중성화 방지 보호코팅제 (수용성 유무기 복합)</li>
+                        </ul>
+                    </div>
+                    <div class="border border-slate-200 rounded-2xl p-5">
+                        <h4 class="font-bold text-kr-navy mb-3">시공 순서 (9단계)</h4>
+                        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                            <span class="px-2.5 py-1.5 bg-slate-100 rounded-lg">1. 콘크리트 치핑</span>
+                            <span class="px-2.5 py-1.5 bg-slate-100 rounded-lg">2. 고압물세척</span>
+                            <span class="px-2.5 py-1.5 bg-slate-100 rounded-lg">3. 알칼리회복제 도포</span>
+                            <span class="px-2.5 py-1.5 bg-slate-100 rounded-lg">4. 프라이머 도포</span>
+                            <span class="px-2.5 py-1.5 bg-slate-100 rounded-lg">5. 폴리머몰탈 도포</span>
+                            <span class="px-2.5 py-1.5 bg-slate-100 rounded-lg">6. 블록조정</span>
+                            <span class="px-2.5 py-1.5 bg-slate-100 rounded-lg">7. 검수</span>
+                            <span class="px-2.5 py-1.5 bg-slate-100 rounded-lg">8. 중성화방지제 도포</span>
+                            <span class="px-2.5 py-1.5 bg-kr-navy text-white rounded-lg">9. 시공완료</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SGS 시험성적서 요약 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <div class="bg-slate-800 text-white px-4 py-2 text-xs font-bold">한국에스지에스(SGS) 시험성적서 : K.R.M-Mortar40 (CMT2019-5189)</div>
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-slate-50 text-slate-600"><tr><th class="p-2.5">시험종목</th><th class="p-2.5">결과</th><th class="p-2.5">단위</th></tr></thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-2.5">휨강도</td><td class="p-2.5 font-bold">9.5</td><td class="p-2.5">N/mm²</td></tr>
+                                <tr><td class="p-2.5">압축강도 (1일/3일/7일/28일)</td><td class="p-2.5 font-bold">13.7 / 25.2 / 31.9 / 45.2</td><td class="p-2.5">N/mm²</td></tr>
+                                <tr><td class="p-2.5">부착강도 (표준/온냉반복후)</td><td class="p-2.5 font-bold">1.8 / 1.6</td><td class="p-2.5">N/mm²</td></tr>
+                                <tr><td class="p-2.5">내알칼리성</td><td class="p-2.5 font-bold">40.8</td><td class="p-2.5">N/mm²</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <div class="bg-slate-800 text-white px-4 py-2 text-xs font-bold">한국에스지에스(SGS) 시험성적서 : K.R.M-300 (CMT2019-5195)</div>
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-slate-50 text-slate-600"><tr><th class="p-2.5">시험종목</th><th class="p-2.5">결과</th><th class="p-2.5">단위</th></tr></thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-2.5">중성화 깊이</td><td class="p-2.5 font-bold">0.0</td><td class="p-2.5">mm</td></tr>
+                                <tr><td class="p-2.5">염화물 이온 침투 저항성능</td><td class="p-2.5 font-bold">60</td><td class="p-2.5">Coulombs</td></tr>
+                                <tr><td class="p-2.5">투습도 / 내투수성</td><td class="p-2.5 font-bold">1.0 / 투수되지 않음</td><td class="p-2.5">g/m²·day</td></tr>
+                                <tr><td class="p-2.5">부착강도 (표준/내후/온냉/내알칼리/내염수)</td><td class="p-2.5 font-bold">1.9 / 1.7 / 1.6 / 1.8 / 1.8</td><td class="p-2.5">MPa</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 콘텐츠: MCS -->
+            <div id="mcs-section" class="patent-content hidden bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-slate-200 space-y-6">
+                <div class="border-b border-slate-100 pb-6">
+                    <span class="text-xs font-bold text-kr-blue bg-sky-50 px-3 py-1 rounded-full">특허 제10-2049868호</span>
+                    <h3 class="text-2xl font-extrabold text-kr-navy mt-2">MCS 컴퓨터 교량 동조 인상시스템</h3>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    멀티피스톤펌프에 구비된 12개의 미니펌프별로 토출구를 개별 연결하여 교량 인상에 걸리는 압력에 따라 필요한 유량을 조절함으로써, 복수 개의 유압잭이 동일한 압력으로 동시에 교량을 인상할 수 있는 첨단 제어 공법입니다.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-kr-navy text-white p-6 rounded-2xl text-center">
+                        <div class="text-3xl font-black text-sky-400">±0.3mm</div>
+                        <div class="text-xs text-slate-300 mt-1">국내 최고 교량인상 정밀도</div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl text-center border border-slate-200">
+                        <div class="text-3xl font-black text-kr-navy">0.1mm</div>
+                        <div class="text-xs text-slate-500 mt-1">최소 변위값 실시간 측정 제어</div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-2xl text-center border border-slate-200">
+                        <div class="text-3xl font-black text-kr-navy">12개</div>
+                        <div class="text-xs text-slate-500 mt-1">미니펌프 개별 유량 제어</div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600">
+                    <div class="bg-slate-50 p-5 rounded-xl">
+                        <h4 class="font-bold text-kr-navy mb-2">시스템 주요 특징</h4>
+                        <ul class="space-y-1.5 list-disc list-inside">
+                            <li>부분거점 제어 및 전체 유니트 동시제어 가능 (CIMON 터치 제어)</li>
+                            <li>안전편차 사전 설정으로 선행/후행 실린더 오차 자동 보정</li>
+                            <li>인력 감소 및 공기 단축, 상부 구조물 손상/변형 최소화</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-xl">
+                        <h4 class="font-bold text-kr-navy mb-2">시공 순서</h4>
+                        <p class="leading-relaxed">시공전 → 브라켓 거치 완료 → 교량인상 → 기존 교좌장치 철거 → Sole Plate·교좌장치 설치 및 철근배근 → 무수축 몰탈 타설 양생 → 시공완료</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 콘텐츠: KRS -->
+            <div id="krs-section" class="patent-content hidden bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-slate-200 space-y-6">
+                <div class="border-b border-slate-100 pb-6">
+                    <span class="text-xs font-bold text-kr-blue bg-sky-50 px-3 py-1 rounded-full">특허 제10-2133243호 · 등록일 2020.07.07</span>
+                    <h3 class="text-2xl font-extrabold text-kr-navy mt-2">KRS 친환경 중방식 도장방법</h3>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    유해한 휘발성 유기화합물(VOC) 함량을 현저히 낮춘 친환경 수용성 폴리우레탄 수지도료 공법입니다. 휘발성 용제 대신 물을 사용하여 화재 위험성이 없고 인체에 무해하며, 내후성 및 광택보존력이 우수합니다.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border border-slate-200 rounded-xl p-5">
+                        <h4 class="font-bold text-kr-navy mb-3">도장 공정 개념도 (적층 구조)</h4>
+                        <ol class="space-y-2 text-sm">
+                            <li class="p-2 bg-emerald-50 border border-emerald-200 rounded-lg font-semibold text-emerald-900">친환경 중방식용 상도 (WP-300)</li>
+                            <li class="p-2 bg-sky-50 border border-sky-200 rounded-lg font-semibold text-sky-900">친환경 중방식용 중도 (WE-200)</li>
+                            <li class="p-2 bg-indigo-50 border border-indigo-200 rounded-lg font-semibold text-indigo-900">친환경 중방식용 하도 (WE-100)</li>
+                            <li class="p-2 bg-amber-50 border border-amber-200 rounded-lg font-semibold text-amber-900">도막 박리제 (K.R.M-1000)</li>
+                            <li class="p-2 bg-slate-200 rounded-lg font-semibold text-slate-800">모재 (강교량 등)</li>
+                        </ol>
+                    </div>
+                    <div class="border border-slate-200 rounded-xl overflow-hidden">
+                        <div class="bg-slate-800 text-white px-4 py-2 text-xs font-bold">KTR 한국화학융합시험연구원 : WP-300 (TAK-2020-126673)</div>
+                        <table class="w-full text-xs text-left">
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-2.5">VOCs 함량</td><td class="p-2.5 font-bold">84.7 g/L</td></tr>
+                                <tr><td class="p-2.5">광택(60°) / 은폐율 / 촉진내후성</td><td class="p-2.5 font-bold">84 GU / 99% / 94%</td></tr>
+                                <tr><td class="p-2.5">비중(주제) / 주도(주제)</td><td class="p-2.5 font-bold">1.3 / 93 K.U</td></tr>
+                                <tr><td class="p-2.5">건조시간(경화) / 가사시간(혼합)</td><td class="p-2.5 font-bold">7h / 4h</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 탭 콘텐츠: KRS-C -->
+            <div id="krsc-section" class="patent-content hidden bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-slate-200 space-y-6">
+                <div class="border-b border-slate-100 pb-6">
+                    <span class="text-xs font-bold text-kr-blue bg-sky-50 px-3 py-1 rounded-full">특허 제10-2166122호 · 등록일 2020.10.08</span>
+                    <h3 class="text-2xl font-extrabold text-kr-navy mt-2">KRS-C 강 교량의 녹 또는 페인트 제거방법 (레이저 세정)</h3>
+                </div>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    철구조물에 형성된 녹이나 기 도장된 페인트 영역에 도장 박리제(K.R.M-1000)를 도장한 뒤, 비접촉식 레이저 세정으로 오염물질만을 선택적·정밀하게 제거하여 2차 오염물질과 모재 손상을 최소화하는 친환경 세정 공법입니다.
+                </p>
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-kr-navy text-white text-xs">
+                            <tr>
+                                <th class="p-3">구분</th>
+                                <th class="p-3">기존 샌드블라스트 세정</th>
+                                <th class="p-3 bg-kr-blue">레이저 세정 (KRS-C)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                            <tr><td class="p-3 font-bold">시공성</td><td class="p-3">별도 장비·전문인력 필요로 다소 복잡</td><td class="p-3 font-semibold text-kr-navy">시공성 간단</td></tr>
+                            <tr><td class="p-3 font-bold">안전성</td><td class="p-3">분진으로 인한 작업자 건강 영향</td><td class="p-3 font-semibold text-kr-navy">환경에 무해, 정밀한 세정 가능</td></tr>
+                            <tr><td class="p-3 font-bold">경제성</td><td class="p-3">연마재 소모 및 폐사처리 비용 발생</td><td class="p-3 font-semibold text-kr-navy">낮은 운용 비용, 소모품 불필요</td></tr>
+                            <tr class="bg-sky-50/50"><td class="p-3 font-bold">폐기물처리비</td><td class="p-3 font-bold text-rose-600">M²당 / 14,000원</td><td class="p-3 font-bold text-kr-blue">M²당 / 1,200원</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04-5, 04-6 안전진단 / 내진보강 / 해양항만 부잔교 -->
+    <section id="safety" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-kr-blue font-bold tracking-wider uppercase text-sm">04-5 & 04-6 · Specialized Fields</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-kr-navy mt-2">안전진단 · 교량 내진보강 · 해양항만</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- 안전점검 및 안전진단 -->
+                <div class="bg-kr-light rounded-2xl p-7 border border-slate-200">
+                    <h3 class="text-xl font-bold text-kr-navy mb-2">안전점검 및 정밀안전진단</h3>
+                    <p class="text-xs text-slate-600 mb-5">교량, 암거, 터널, 옹벽, 절토사면 등의 물리적·기능적 결함을 조사·측정하여 안전등급 지정 및 재해예방을 수행합니다.</p>
+                    <div class="overflow-x-auto bg-white rounded-xl border border-slate-200 mb-4">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-kr-navy text-white">
+                                <tr><th class="p-2.5">구분</th><th class="p-2.5">안전등급</th><th class="p-2.5">건축물</th><th class="p-2.5">그외 시설물</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr><td class="p-2.5 font-semibold">정기점검</td><td class="p-2.5">A~E등급</td><td class="p-2.5" colspan="2">1회 / 6개월 (외관조사)</td></tr>
+                                <tr><td class="p-2.5 font-semibold" rowspan="3">정밀점검</td><td class="p-2.5">A등급</td><td class="p-2.5">4년에 1회 이상</td><td class="p-2.5">3년에 1회 이상</td></tr>
+                                <tr><td class="p-2.5">B~C등급</td><td class="p-2.5">3년에 1회 이상</td><td class="p-2.5">2년에 1회 이상</td></tr>
+                                <tr><td class="p-2.5">D~E등급</td><td class="p-2.5">2년에 1회 이상</td><td class="p-2.5">1년에 1회 이상</td></tr>
+                                <tr><td class="p-2.5 font-semibold">정밀안전진단</td><td class="p-2.5">A / B~C / D~E</td><td class="p-2.5" colspan="2">6년 / 5년 / 4년에 1회 이상</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-[11px] font-medium text-slate-700">
+                        <span class="px-2.5 py-1 bg-white border rounded-md">외관상태조사</span>
+                        <span class="px-2.5 py-1 bg-white border rounded-md">철근탐사시험</span>
+                        <span class="px-2.5 py-1 bg-white border rounded-md">초음파탐사시험</span>
+                        <span class="px-2.5 py-1 bg-white border rounded-md">탄산화시험</span>
+                        <span class="px-2.5 py-1 bg-white border rounded-md">재하시험</span>
+                        <span class="px-2.5 py-1 bg-white border rounded-md">균열심도시험</span>
+                        <span class="px-2.5 py-1 bg-white border rounded-md">변위계부착</span>
+                        <span class="px-2.5 py-1 bg-white border rounded-md">코아채취</span>
+                    </div>
+                </div>
+
+                <!-- 내진보강 및 해양 항만시설 -->
+                <div class="space-y-6">
+                    <div class="bg-kr-light rounded-2xl p-7 border border-slate-200">
+                        <h3 class="text-xl font-bold text-kr-navy mb-2">교량 내진보강공사</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            지진 발생 시 교량 상·하부 구조물의 손상과 낙교를 방지하기 위한 <strong>전단키 설치</strong> 및 충격에너지를 흡수하는 <strong>점성댐퍼 설치</strong> 공사를 완벽하게 수행합니다.
+                        </p>
+                    </div>
+                    <div class="bg-kr-light rounded-2xl p-7 border border-slate-200">
+                        <h3 class="text-xl font-bold text-kr-navy mb-2">해양 항만시설 부잔교 제작 및 설치</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                            완도항, 진도항, 고하도 등 다수의 항만 유지관리 실적을 바탕으로 <strong>트러스형상 부잔교, 도교, 복합다기능 부잔교, 선상집하장</strong> 등을 전문적으로 제작·설치합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 05. 연도별 공사실적 (총 42건) -->
+    <section id="performance" class="py-20 lg:py-28 bg-kr-light border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-kr-blue font-bold tracking-wider uppercase text-sm">05 · Yearly Performance</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-kr-navy mt-2">연도별 공사실적 (총 42건)</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button data-year="all" class="year-btn px-4 py-2 rounded-lg text-sm font-bold bg-kr-navy text-white transition-all">전체 (42)</button>
+                    <button data-year="2020년" class="year-btn px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">2020년 (17)</button>
+                    <button data-year="2019년" class="year-btn px-4 py-2 rounded-lg text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition-all">2019년 (25)</button>
+                </div>
+            </div>
+
+            <!-- 검색 -->
+            <div class="mb-4">
+                <input type="text" id="perf-search" placeholder="공사명, 발주처, 비고(공법)로 검색하세요... (예: 교량인상, 완도항, 정선)" 
+                    class="w-full sm:max-w-md px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-kr-blue/30 focus:border-kr-blue outline-none">
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm bg-white max-h-[540px] overflow-y-auto">
+                <table class="w-full text-sm text-left text-slate-700">
+                    <thead class="bg-kr-navy text-white text-xs uppercase sticky top-0 z-10">
+                        <tr>
+                            <th class="px-4 py-3.5 w-14 text-center">No</th>
+                            <th class="px-4 py-3.5">공사명</th>
+                            <th class="px-4 py-3.5 w-24 text-center">시공연도</th>
+                            <th class="px-4 py-3.5">발주처</th>
+                            <th class="px-4 py-3.5">비고</th>
+                        </tr>
+                    </thead>
+                    <tbody id="perf-tbody" class="divide-y divide-slate-100">
+                        <!-- JS로 42건 전체 렌더링 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 문의하기 섹션 -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-kr-navy rounded-3xl shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-5 text-white">
+                <div class="lg:col-span-2 p-8 sm:p-12 flex flex-col justify-between bg-gradient-to-br from-kr-navy to-slate-900">
+                    <div>
+                        <span class="text-sky-400 font-bold tracking-wider uppercase text-sm">Contact Us</span>
+                        <h2 class="text-3xl font-extrabold mt-2 mb-4">KR건설㈜<br>상담 및 견적 문의</h2>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-8">
+                            시설물유지관리, 교량 인상, 단면·표면보수, 중방식 도장, 안전진단 등 전문 엔지니어가 신속히 답변드리겠습니다.
+                        </p>
+                        <div class="space-y-4 text-sm">
+                            <div><div class="text-slate-400 text-xs">주소</div><div class="font-medium">전남 목포시 평화로 38, 4층(상동)</div></div>
+                            <div><div class="text-slate-400 text-xs">전화 / 팩스</div><div class="font-bold text-lg">061-285-6900 <span class="text-xs font-normal text-slate-300">/ FAX 061-285-6901</span></div></div>
+                            <div><div class="text-slate-400 text-xs">이메일</div><div class="font-semibold">kr2856900@naver.com</div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 p-8 sm:p-12 bg-white text-slate-800">
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-slate-700 mb-1.5">담당자명 / 성함 *</label>
+                                <input type="text" id="name" required placeholder="홍길동" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kr-blue focus:ring-2 focus:ring-kr-blue/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1.5">연락처 *</label>
+                                <input type="tel" id="phone" required placeholder="010-1234-5678" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kr-blue focus:ring-2 focus:ring-kr-blue/20 outline-none text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="type" class="block text-sm font-semibold text-slate-700 mb-1.5">문의 분야 *</label>
+                            <select id="type" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kr-blue outline-none text-sm bg-white">
+                                <option value="" disabled selected>분야를 선택해 주세요</option>
+                                <option value="KRM 단면/표면보수">KRM 콘크리트 단면·표면보수공법</option>
+                                <option value="MCS 교량 동조인상">MCS 컴퓨터 교량 동조 인상시스템</option>
+                                <option value="KRS 친환경 중방식도장">KRS 친환경 중방식 도장 / KRS-C 레이저 세정</option>
+                                <option value="안전진단 및 내진보강">안전점검·안전진단 및 교량 내진보강</option>
+                                <option value="해양항만 부잔교">해양 항만시설 부잔교 제작·설치</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-slate-700 mb-1.5">상세 내용 *</label>
+                            <textarea id="message" rows="4" required placeholder="공사 지역, 시설물 현황, 문의 내용을 작성해 주세요." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-kr-blue outline-none text-sm resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-kr-navy hover:bg-slate-800 text-white font-bold rounded-xl transition-all shadow-lg">상담 문의 접수하기</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between gap-4">
+            <div>
+                <p class="text-white font-bold text-base mb-1">케이알건설 주식회사 (KR건설㈜)</p>
+                <p>대표이사: 김양진 | 사업자등록번호: 744-88-01072 | 법인등록번호: 201111-0055213</p>
+                <p class="mt-1">주소: 전남 목포시 평화로 38, 4층(상동) | TEL: 061-285-6900 | FAX: 061-285-6901 | Email: kr2856900@naver.com</p>
+            </div>
+            <div class="text-slate-500 sm:text-right self-end">
+                &copy; KR INDUSTRY Co., Ltd. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 접수 완료 모달 -->
+    <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 font-bold text-xl">✓</div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">문의가 접수되었습니다</h3>
+            <p class="text-sm text-slate-600 mb-5">담당자 확인 후 신속하게 연락드리겠습니다.</p>
+            <button id="close-modal-btn" class="w-full py-2.5 bg-kr-navy text-white font-semibold rounded-xl">확인</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. 카탈로그 연도별 공사실적 전체 42건 데이터
+        const performances = [
+            { no: 1, name: "송정2교 보수공사", year: "2019년", client: "광주광역시", note: "표면 및 단면보수" },
+            { no: 2, name: "삼서 소룡리 소룡교 교량유지보수 공사", year: "2019년", client: "장성군", note: "표면보수" },
+            { no: 3, name: "삼계 수옥리 수각교 교량유지보수 공사", year: "2019년", client: "장성군", note: "표면보수" },
+            { no: 4, name: "2019년 지방도 861호선 광양 금천교 등 3개소 보수공사", year: "2019년", client: "전라남도", note: "표면 및 단면보수" },
+            { no: 5, name: "소랑대교 응급 보수·보강공사", year: "2019년", client: "완도군", note: "표면 및 단면보수" },
+            { no: 6, name: "진도항 여객부두함선 긴급복구공사", year: "2019년", client: "전라남도", note: "표면 및 단면보수" },
+            { no: 7, name: "양을산터널 외 3개소 시설물 보수보강공사", year: "2019년", client: "목포시", note: "표면 및 단면보수" },
+            { no: 8, name: "국도38호선 정선소두문동지구 위험도로 개량공사", year: "2019년", client: "정선국토관리사무소", note: "단면보수" },
+            { no: 9, name: "국도38호선 쌍용1교(상) 등 3개소 시설물 보수공사", year: "2019년", client: "정선국토관리사무소", note: "표면보수" },
+            { no: 10, name: "국도38호선 무사교(하) 포장 보수공사", year: "2019년", client: "정선국토관리사무소", note: "교면방수" },
+            { no: 11, name: "국도17호선 황전철도육교 시설물 보수공사", year: "2019년", client: "순천국토관리사무소", note: "교면방수" },
+            { no: 12, name: "국도17호선 구례1교(하행) 교면포장 보수공사", year: "2019년", client: "순천국토관리사무소", note: "교면방수" },
+            { no: 13, name: "국도2호선 홍암3교 시설물 보수공사", year: "2019년", client: "광주국토관리사무소", note: "교면방수" },
+            { no: 14, name: "국도17호선 순천 지본교 등 3개소 시설물 보수공사", year: "2019년", client: "순천국토관리사무소", note: "교면방수" },
+            { no: 15, name: "국도13호선 신흥교 강교도장 보수공사", year: "2019년", client: "순천국토관리사무소", note: "강교도장" },
+            { no: 16, name: "국도15호선 곡천교 시설물 보수공사", year: "2019년", client: "순천국토관리사무소", note: "강교도장" },
+            { no: 17, name: "2019년 국지도49호선 영암 삼포4교 내진보강공사", year: "2019년", client: "전남도로관리사업소", note: "교량인상" },
+            { no: 18, name: "국도17호선 평여1교 신축이음 긴급 보수공사", year: "2019년", client: "광주국토관리사무소", note: "신축이음" },
+            { no: 19, name: "신성2교 신축이음 수선공사", year: "2019년", client: "광주국토관리사무소", note: "신축이음" },
+            { no: 20, name: "교량 신축이음장치 교체공사", year: "2019년", client: "순천시", note: "신축이음" },
+            { no: 21, name: "완도항 관공선부두 도교제작 및 함선 설치공사", year: "2019년", client: "전라남도", note: "항만시설유지관리" },
+            { no: 22, name: "완도항 부잔교 및 항만시설 유지관리공사", year: "2019년", client: "전라남도", note: "항만시설유지관리" },
+            { no: 23, name: "완도항 계류함선 고정시설 정비공사", year: "2019년", client: "전라남도", note: "항만시설유지관리" },
+            { no: 24, name: "완도항 예비함선 도교제작 및 설치공사", year: "2019년", client: "전라남도", note: "항만시설유지관리" },
+            { no: 25, name: "목포혜인여자중학교 바닥후로링 보수공사", year: "2019년", client: "목포혜인여자중학교", note: "교육청시설물보수" },
+            { no: 26, name: "2020년 완도항 부잔교 및 항만시설 유지관리공사", year: "2020년", client: "전라남도", note: "항만시설유지관리" },
+            { no: 27, name: "고하도 응박개항 부잔교 설치공사", year: "2020년", client: "목포시", note: "항만시설유지관리" },
+            { no: 28, name: "국도38호선 곰골1교(상) 등 5개소 교량 보수공사", year: "2020년", client: "정선국토관리사무소", note: "표면 및 단면보수" },
+            { no: 29, name: "옥암지하차도 등 3개소 시설물 보수보강공사", year: "2020년", client: "목포시", note: "표면 및 단면보수" },
+            { no: 30, name: "완도항 제2,3부두 보수보강공사", year: "2020년", client: "전라남도", note: "표면 및 단면보수" },
+            { no: 31, name: "국도29호선 화순 용두교 등 3개소 시설물 보수공사", year: "2020년", client: "광주국토관리사무소", note: "교량인상" },
+            { no: 32, name: "국도6호선 평창 진부 간평 노폭확장공사", year: "2020년", client: "강릉국토관리사무소", note: "표면 및 단면보수" },
+            { no: 33, name: "문내 임하교 보강공사", year: "2020년", client: "해남군", note: "표면보수 패널보강" },
+            { no: 34, name: "완도항 카페리 연결도교 유지보수공사", year: "2020년", client: "전라남도", note: "항만시설유지관리" },
+            { no: 35, name: "국도17호선 만흥1교 등 2개소 시설물 보수공사", year: "2020년", client: "순천국토관리사무소", note: "교량인상" },
+            { no: 36, name: "진도항 등 2개항 접안시설 유지보수공사", year: "2020년", client: "전라남도", note: "단면보수 항만시설" },
+            { no: 37, name: "국도31호선 합강3교 등 3개소 보수공사", year: "2020년", client: "홍천국토관리사무소", note: "단면보수" },
+            { no: 38, name: "국도27호선 도흥 상림2교 등 3개소 시설물보수공사", year: "2020년", client: "순천국토관리사무소", note: "교량인상" },
+            { no: 39, name: "완도항 제3부두 야적장 차선도색 및 물양장 정비공사", year: "2020년", client: "전라남도", note: "항만시설유지관리" },
+            { no: 40, name: "국도44호선 임천1교외 4개소등 시설물 보수공사", year: "2020년", client: "강릉국토관리사무소", note: "단면보수" },
+            { no: 41, name: "국도21호선 군산 옥산2교(상) 등 4개교 보수공사", year: "2020년", client: "전주국토관리사무소", note: "교량인상" },
+            { no: 42, name: "국도38호선 곰골1교(하) 내진성능 보강공사", year: "2020년", client: "정선국토관리사무소", note: "교량인상" }
+        ];
+
+        let currentYear = 'all';
+        const perfTbody = document.getElementById('perf-tbody');
+        const perfSearch = document.getElementById('perf-search');
+
+        function renderPerformances() {
+            const q = perfSearch.value.trim().toLowerCase();
+            const filtered = performances.filter(p => {
+                const matchYear = currentYear === 'all' || p.year === currentYear;
+                const matchQuery = !q || p.name.toLowerCase().includes(q) || p.client.toLowerCase().includes(q) || p.note.toLowerCase().includes(q);
+                return matchYear && matchQuery;
+            });
+            perfTbody.innerHTML = filtered.map(p => `
+                <tr class="hover:bg-sky-50/40">
+                    <td class="px-4 py-3 text-center text-slate-400 font-medium">${p.no}</td>
+                    <td class="px-4 py-3 font-semibold text-slate-800">${p.name}</td>
+                    <td class="px-4 py-3 text-center whitespace-nowrap">${p.year}</td>
+                    <td class="px-4 py-3 whitespace-nowrap">${p.client}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">${p.note}</span></td>
+                </tr>
+            `).join('');
+        }
+        renderPerformances();
+
+        document.querySelectorAll('.year-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.year-btn').forEach(b => {
+                    b.classList.remove('bg-kr-navy', 'text-white');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                });
+                btn.classList.add('bg-kr-navy', 'text-white');
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                currentYear = btn.dataset.year;
+                renderPerformances();
+            });
+        });
+        perfSearch.addEventListener('input', renderPerformances);
+
+        // 2. 특허 탭 전환
+        document.querySelectorAll('.patent-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.patent-tab').forEach(t => {
+                    t.classList.remove('bg-kr-navy', 'text-white', 'shadow-md');
+                    t.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                });
+                tab.classList.add('bg-kr-navy', 'text-white', 'shadow-md');
+                tab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+
+                document.querySelectorAll('.patent-content').forEach(c => c.classList.add('hidden'));
+                document.getElementById(tab.dataset.tab).classList.remove('hidden');
+            });
+        });
+
+        // 3. 헤더 스크롤 & 모바일 메뉴
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'text-white');
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'text-kr-navy', 'shadow-md');
+            } else {
+                navbar.classList.add('bg-transparent', 'text-white');
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'text-kr-navy', 'shadow-md');
+            }
+        });
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }));
+
+        // 4. 문의 폼 모달
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        contactForm.addEventListener('submit', e => {
+            e.preventDefault();
+            successModal.classList.remove('hidden');
+            successModal.classList.add('flex');
+            contactForm.reset();
+        });
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            successModal.classList.add('hidden');
+            successModal.classList.remove('flex');
+        });
+    </script>
+</body>
+</html>

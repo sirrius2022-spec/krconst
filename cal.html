@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASIO fx-9750GII 스타일 공학용 계산기</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        kakao: {
+                            yellow: '#FEE500',
+                            yellowDark: '#F2C900',
+                            brown: '#3C1E1E',
+                            ryan: '#E29E38',
+                            ryanDark: '#B8761A',
+                            ryanLight: '#FFE08A',
+                            cream: '#FFFDF5',
+                            lcd: '#E8F2E4',
+                            keyDark: '#4A3222',
+                            keyGray: '#8B735B',
+                            keyShift: '#FF9800',
+                            keyAlpha: '#FF5722',
+                            keyExe: '#3C1E1E',
+                            labelYellow: '#B45309',
+                            labelRed: '#C2410C'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 커스텀 스크롤바 디자인 */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(139, 115, 91, 0.4); border-radius: 4px; }
+
+        /* 계산기 버튼 입체감 & 터치 효과 */
+        .c-btn, .f-btn {
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            box-shadow: 0 3px 0 rgba(60, 30, 30, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+        }
+        .c-btn:active, .f-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 rgba(60, 30, 30, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+        }
+
+        /* 빨간색 LED 발광 효과 (버튼 클릭 시 적용) */
+        .led-glow {
+            box-shadow: 0 0 14px 4px rgba(255, 23, 68, 0.9), inset 0 0 10px rgba(255, 82, 82, 0.95) !important;
+            background-color: #ff1744 !important;
+            color: #ffffff !important;
+            border-color: #ff8a80 !important;
+        }
+
+        /* 상단 빨간색 LED 인디케이터 램프 */
+        .led-lamp {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #5c1a1a;
+            border: 1px solid #3c1e1e;
+            transition: all 0.08s ease;
+        }
+        .led-lamp.active {
+            background: #ff1744;
+            box-shadow: 0 0 10px 3px #ff1744, 0 0 4px 1px #ff8a80 inset;
+        }
+
+        /* LCD 화면 내부 도트 느낌 & 그림자 */
+        .lcd-screen {
+            background: linear-gradient(180deg, #ddebd7 0%, #eaf4e6 100%);
+            box-shadow: inset 0 3px 8px rgba(60, 30, 30, 0.18), inset 0 0 0 2px #9eb098;
+            background-image: radial-gradient(rgba(60, 30, 30, 0.04) 1px, transparent 0);
+            background-size: 3px 3px;
+        }
+
+        /* 본체 그라데이션 & 질감 (카카오 크림 화이트) */
+        .kakao-body {
+            background: linear-gradient(180deg, #FFFDF5 0%, #FFF3C4 100%);
+            box-shadow: 
+                inset 0 2px 6px rgba(255, 255, 255, 0.95),
+                inset 0 -4px 10px rgba(184, 118, 26, 0.15);
+        }
+
+        /* REPLAY 원형 방향키 (라이언 코 & 주둥이 느낌) */
+        .replay-pad {
+            background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #FFE6B0 100%);
+            border: 2px solid #B8761A;
+            box-shadow: 
+                0 4px 6px rgba(60, 30, 30, 0.2),
+                inset 0 2px 3px rgba(255, 255, 255, 0.8);
+        }
+        .replay-btn:active {
+            filter: brightness(0.9);
+        }
+
+        /* 보조 라벨 텍스트 */
+        .sub-label {
+            font-size: 9px;
+            line-height: 1;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body class="bg-[#FFF8DC] text-[#3C1E1E] min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 font-sans">
+
+    <!-- 상단 언어 변환 & 음성 ON/OFF 컨트롤 바 -->
+    <div class="w-full max-w-[360px] lg:max-w-[660px] mb-3 flex flex-wrap items-center justify-between gap-2 bg-white/90 border-2 border-[#3C1E1E] rounded-2xl px-3 py-2 shadow-md">
+        <div class="flex items-center gap-1.5">
+            <span class="text-xs font-extrabold text-[#3C1E1E]">🌐</span>
+            <button onclick="setLanguage('ko')" data-lang="ko" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-[#FEE500] text-[#3C1E1E] border border-[#3C1E1E]">한국어</button>
+            <button onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-[#3C1E1E] border border-slate-300">ENG</button>
+            <button onclick="setLanguage('ja')" data-lang="ja" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-[#3C1E1E] border border-slate-300">日本語</button>
+            <button onclick="setLanguage('zh')" data-lang="zh" class="lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-[#3C1E1E] border border-slate-300">中文</button>
+        </div>
+        <button onclick="toggleVoice()" id="voice-toggle-btn" class="px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-[#3C1E1E] text-[#FEE500] flex items-center gap-1 transition-all">
+            <span>🔊</span> <span id="voice-status-text">음성 ON</span>
+        </button>
+    </div>
+
+    <!-- 메인 레이아웃 컨테이너 -->
+    <div class="w-full max-w-4xl flex flex-col lg:flex-row gap-6 items-center lg:items-start justify-center">
+
+        <!-- 카카오프렌즈 라이언 스타일 계산기 외곽 케이스 -->
+        <div class="relative w-full max-w-[360px] mt-3">
+            <!-- 라이언 귀여운 둥근 귀 장식 -->
+            <div class="absolute -top-4 left-12 w-12 h-12 bg-[#E29E38] border-[4px] border-[#3C1E1E] rounded-full shadow-md z-0"></div>
+            <div class="absolute -top-4 right-12 w-12 h-12 bg-[#E29E38] border-[4px] border-[#3C1E1E] rounded-full shadow-md z-0"></div>
+
+            <!-- 외곽 프레임 -->
+            <div class="relative z-10 bg-gradient-to-b from-[#E29E38] to-[#C88424] p-[8px] rounded-[42px] border-[4px] border-[#3C1E1E] shadow-[0_20px_45px_rgba(60,30,30,0.3)]">
+                
+                <!-- 내부 크림 화이트 바디 -->
+                <div class="kakao-body rounded-[34px] px-4 pt-4 pb-6 flex flex-col border-2 border-[#B8761A]/40">
+
+                    <!-- 상단 브랜드 로고 & 빨간색 LED 램프 -->
+                    <div class="flex items-center justify-between px-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <!-- 라이언 미니 얼굴 SVG 아이콘 -->
+                            <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+                                <circle cx="16" cy="18" r="9" fill="#E29E38" stroke="#3C1E1E" stroke-width="3"/>
+                                <circle cx="48" cy="18" r="9" fill="#E29E38" stroke="#3C1E1E" stroke-width="3"/>
+                                <circle cx="32" cy="34" r="21" fill="#E29E38" stroke="#3C1E1E" stroke-width="3"/>
+                                <line x1="20" y1="26" x2="27" y2="26" stroke="#3C1E1E" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="37" y1="26" x2="44" y2="26" stroke="#3C1E1E" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="23.5" cy="31" r="2.2" fill="#3C1E1E"/>
+                                <circle cx="40.5" cy="31" r="2.2" fill="#3C1E1E"/>
+                                <ellipse cx="28" cy="39" rx="5.5" ry="4.5" fill="#FFF"/>
+                                <ellipse cx="36" cy="39" rx="5.5" ry="4.5" fill="#FFF"/>
+                                <circle cx="32" cy="36.5" r="2.5" fill="#3C1E1E"/>
+                            </svg>
+                            <span id="brand-title" class="font-extrabold text-[17px] tracking-tight text-[#3C1E1E]">KAKAO RYAN</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[9px] font-bold text-[#3C1E1E]/70">LED</span>
+                            <div id="top-led-lamp" class="led-lamp"></div>
+                        </div>
+                    </div>
+
+                    <!-- LCD 디스플레이 베젤 -->
+                    <div class="bg-[#FEE500]/60 p-2 rounded-2xl border-2 border-[#3C1E1E] shadow-inner mb-1">
+                        <div class="lcd-screen rounded-lg h-[126px] p-2.5 flex flex-col justify-between relative overflow-hidden">
+                            
+                            <!-- LCD 상단 상태 표시줄 -->
+                            <div class="flex items-center justify-between text-[10px] font-mono font-bold text-[#3C1E1E]/90 border-b border-[#3C1E1E]/20 pb-0.5">
+                                <div class="flex items-center gap-1.5">
+                                    <span id="lcd-shift-indicator" class="hidden bg-[#FF5722] text-white px-1 rounded-[2px]">S</span>
+                                    <span id="lcd-angle-indicator" class="bg-[#3C1E1E] text-[#FEE500] px-1 rounded-[2px]">DEG</span>
+                                    <span id="lcd-lang-indicator" class="bg-[#E29E38] text-[#3C1E1E] px-1 rounded-[2px]">KO</span>
+                                </div>
+                                <span id="lcd-toast" class="text-[9px] text-[#3C1E1E] font-bold truncate max-w-[140px]"></span>
+                            </div>
+
+                            <!-- 수식 입력 표시 -->
+                            <div id="expression-display" class="font-mono text-[14px] font-semibold text-[#3C1E1E]/80 text-left w-full overflow-x-auto whitespace-nowrap min-h-[22px] pt-1"></div>
+
+                            <!-- 메인 결과 표시 -->
+                            <div id="main-display" class="font-mono text-[26px] font-bold text-[#3C1E1E] text-right w-full overflow-x-auto whitespace-nowrap leading-none pb-1">0</div>
+
+                            <!-- LCD 하단 펑션 메뉴 바 -->
+                            <div class="grid grid-cols-6 gap-0.5 text-[8px] font-mono font-bold text-center text-[#3C1E1E]/85 border-t border-[#3C1E1E]/20 pt-0.5">
+                                <span class="bg-[#3C1E1E]/10 rounded-[2px]">SIN</span>
+                                <span class="bg-[#3C1E1E]/10 rounded-[2px]">COS</span>
+                                <span class="bg-[#3C1E1E]/10 rounded-[2px]">TAN</span>
+                                <span class="bg-[#3C1E1E]/10 rounded-[2px]">LOG</span>
+                                <span class="bg-[#3C1E1E]/10 rounded-[2px]">LN</span>
+                                <span class="bg-[#3C1E1E]/10 rounded-[2px]">√x</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 하단 슬로건 -->
+                    <div id="sub-slogan" class="text-center text-[9px] font-extrabold text-[#3C1E1E]/75 tracking-wide my-1.5">
+                        FRIENDS SCIENTIFIC CALCULATOR
+                    </div>
+
+                    <!-- F1 ~ F6 펑션키 (아치형 배치) -->
+                    <div class="grid grid-cols-6 gap-1.5 px-1 mb-3 items-end">
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">sin</span>
+                            <button onclick="appendFunc('sin(')" class="f-btn w-full h-[22px] rounded-full bg-kakao-keyGray text-white text-[10px] font-bold">F1</button>
+                        </div>
+                        <div class="flex flex-col items-center translate-y-[2px]">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">cos</span>
+                            <button onclick="appendFunc('cos(')" class="f-btn w-full h-[22px] rounded-full bg-kakao-keyGray text-white text-[10px] font-bold">F2</button>
+                        </div>
+                        <div class="flex flex-col items-center translate-y-[3px]">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">tan</span>
+                            <button onclick="appendFunc('tan(')" class="f-btn w-full h-[22px] rounded-full bg-kakao-keyGray text-white text-[10px] font-bold">F3</button>
+                        </div>
+                        <div class="flex flex-col items-center translate-y-[3px]">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">log</span>
+                            <button onclick="appendFunc('log(')" class="f-btn w-full h-[22px] rounded-full bg-kakao-keyGray text-white text-[10px] font-bold">F4</button>
+                        </div>
+                        <div class="flex flex-col items-center translate-y-[2px]">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">ln</span>
+                            <button onclick="appendFunc('ln(')" class="f-btn w-full h-[22px] rounded-full bg-kakao-keyGray text-white text-[10px] font-bold">F5</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">√</span>
+                            <button onclick="appendFunc('sqrt(')" class="f-btn w-full h-[22px] rounded-full bg-kakao-keyGray text-white text-[10px] font-bold">F6</button>
+                        </div>
+                    </div>
+
+                    <!-- 컨트롤 키 & REPLAY 원형 방향키 섹션 -->
+                    <div class="grid grid-cols-6 gap-x-1.5 gap-y-2 mb-2.5 items-center">
+                        <div class="col-span-4 grid grid-cols-4 gap-x-1.5 gap-y-2.5">
+                            <div class="flex flex-col items-center">
+                                <span class="sub-label text-transparent mb-0.5">.</span>
+                                <button onclick="toggleShift()" id="btn-shift" class="c-btn w-full h-[24px] rounded-full bg-kakao-keyShift text-white text-[9px] font-extrabold tracking-tight">SHIFT</button>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="sub-label text-kakao-labelYellow mb-0.5">DEG/RAD</span>
+                                <button onclick="toggleAngleMode()" class="c-btn w-full h-[24px] rounded-full bg-kakao-keyDark text-white text-[9px] font-bold">OPTN</button>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="sub-label text-kakao-labelYellow mb-0.5">π</span>
+                                <button onclick="appendValue('π')" class="c-btn w-full h-[24px] rounded-full bg-kakao-keyDark text-white text-[9px] font-bold">VARS</button>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="sub-label text-kakao-labelYellow mb-0.5">SET UP</span>
+                                <button onclick="toggleAngleMode()" class="c-btn w-full h-[24px] rounded-full bg-kakao-keyGray text-white text-[9px] font-bold">MENU</button>
+                            </div>
+
+                            <div class="flex flex-col items-center">
+                                <span class="sub-label text-kakao-labelRed mb-0.5">VOICE</span>
+                                <button onclick="toggleVoice()" class="c-btn w-full h-[24px] rounded-full bg-kakao-keyAlpha text-white text-[9px] font-extrabold">ALPHA</button>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="sub-label text-kakao-labelYellow mb-0.5">√</span>
+                                <button onclick="handleSmartFunc('^2', 'sqrt(')" class="c-btn w-full h-[24px] rounded-full bg-kakao-keyDark text-white text-[11px] font-bold">x²</button>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="sub-label text-kakao-labelYellow mb-0.5">x!</span>
+                                <button onclick="handleSmartFunc('^', '!')" class="c-btn w-full h-[24px] rounded-full bg-kakao-keyDark text-white text-[12px] font-bold">^</button>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <span class="sub-label text-kakao-labelYellow mb-0.5">QUIT</span>
+                                <button onclick="clearAll()" class="c-btn w-full h-[24px] rounded-full bg-kakao-keyDark text-white text-[9px] font-bold">EXIT</button>
+                            </div>
+                        </div>
+
+                        <!-- 우측 2열 REPLAY 원형 방향키 (라이언 코) -->
+                        <div class="col-span-2 flex items-center justify-center pl-1">
+                            <div class="replay-pad w-[74px] h-[60px] rounded-full relative flex items-center justify-center">
+                                <div class="w-4 h-3 bg-[#3C1E1E] rounded-full pointer-events-none"></div>
+                                <button onclick="loadHistoryRelative(1)" title="이전 기록" class="replay-btn absolute top-1 left-1/2 -translate-x-1/2 w-8 h-4 flex items-center justify-center text-[#3C1E1E] text-[10px]">▲</button>
+                                <button onclick="loadHistoryRelative(-1)" title="다음 기록" class="replay-btn absolute bottom-1 left-1/2 -translate-x-1/2 w-8 h-4 flex items-center justify-center text-[#3C1E1E] text-[10px]">▼</button>
+                                <button onclick="deleteLast()" title="지우기" class="replay-btn absolute left-1 top-1/2 -translate-y-1/2 w-4 h-8 flex items-center justify-center text-[#3C1E1E] text-[9px]">◀</button>
+                                <button onclick="showLcdToast('커서 이동')" title="오른쪽" class="replay-btn absolute right-1 top-1/2 -translate-y-1/2 w-4 h-8 flex items-center justify-center text-[#3C1E1E] text-[9px]">▶</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 공학 함수 키 그리드 (6열 x 2행) -->
+                    <div class="grid grid-cols-6 gap-x-1.5 gap-y-2 mb-3">
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">|x|</span>
+                            <button onclick="appendFunc('abs(')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[10px] font-bold">X,θ,T</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">10ˣ</span>
+                            <button onclick="handleSmartFunc('log(', '10^(')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[10px] font-bold">log</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">eˣ</span>
+                            <button onclick="handleSmartFunc('ln(', 'e^(')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[10px] font-bold">ln</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">sin⁻¹</span>
+                            <button onclick="handleSmartFunc('sin(', 'asin(')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[10px] font-bold">sin</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">cos⁻¹</span>
+                            <button onclick="handleSmartFunc('cos(', 'acos(')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[10px] font-bold">cos</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">tan⁻¹</span>
+                            <button onclick="handleSmartFunc('tan(', 'atan(')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[10px] font-bold">tan</button>
+                        </div>
+
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">%</span>
+                            <button onclick="appendValue('%')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[10px] font-bold">a b/c</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">e</span>
+                            <button onclick="appendValue('e')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[10px] font-bold">F↔D</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">x!</span>
+                            <button onclick="handleSmartFunc('(', '!')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[12px] font-bold">(</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">x⁻¹</span>
+                            <button onclick="handleSmartFunc(')', '^-1')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[12px] font-bold">)</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">π</span>
+                            <button onclick="appendValue('π')" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[12px] font-bold">,</button>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <span class="sub-label text-kakao-labelYellow mb-0.5">Ans</span>
+                            <button onclick="insertAns()" class="c-btn w-full h-[26px] rounded-full bg-kakao-keyDark text-white text-[11px] font-bold">→</button>
+                        </div>
+                    </div>
+
+                    <!-- 숫자 및 사칙연산 키패드 (5열 x 4행) -->
+                    <div class="grid grid-cols-5 gap-x-2 gap-y-2.5">
+                        <button onclick="appendValue('7')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">7</button>
+                        <button onclick="appendValue('8')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">8</button>
+                        <button onclick="appendValue('9')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">9</button>
+                        <button onclick="deleteLast()" class="c-btn h-[34px] rounded-full bg-kakao-keyGray text-white text-[12px] font-extrabold tracking-tight">DEL</button>
+                        <button onclick="clearAll()" class="c-btn h-[34px] rounded-full bg-kakao-keyGray text-white text-[11px] font-extrabold tracking-tight">AC<span class="text-[8px] align-top">/ON</span></button>
+
+                        <button onclick="appendValue('4')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">4</button>
+                        <button onclick="appendValue('5')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">5</button>
+                        <button onclick="appendValue('6')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">6</button>
+                        <button onclick="appendValue('×')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[19px] font-semibold">×</button>
+                        <button onclick="appendValue('÷')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[19px] font-semibold">÷</button>
+
+                        <button onclick="appendValue('1')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">1</button>
+                        <button onclick="appendValue('2')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">2</button>
+                        <button onclick="appendValue('3')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">3</button>
+                        <button onclick="appendValue('+')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[19px] font-semibold">+</button>
+                        <button onclick="appendValue('-')" class="c-btn h-[34px] rounded-full bg-kakao-keyDark text-white text-[19px] font-semibold">−</button>
+
+                        <button onclick="appendValue('0')" class="c-btn w-full h-[34px] rounded-full bg-kakao-keyDark text-white text-[18px] font-bold">0</button>
+                        <button onclick="appendValue('.')" class="c-btn w-full h-[34px] rounded-full bg-kakao-keyDark text-white text-[20px] font-bold leading-none pb-1">.</button>
+                        <button onclick="handleSmartFunc('×10^', 'π')" class="c-btn w-full h-[34px] rounded-full bg-kakao-keyDark text-white text-[11px] font-bold">EXP</button>
+                        <button onclick="handleSmartFunc('-', insertAns)" class="c-btn w-full h-[34px] rounded-full bg-kakao-keyDark text-white text-[13px] font-bold">(−)</button>
+                        <button onclick="calculate()" class="c-btn w-full h-[34px] rounded-full bg-[#FEE500] text-[#3C1E1E] border-2 border-[#3C1E1E] text-[13px] font-extrabold tracking-wide">EXE</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 계산 기록 패널 (History) -->
+        <div class="w-full max-w-[360px] lg:w-72 mt-3 bg-white/95 border-2 border-[#3C1E1E] rounded-3xl p-5 shadow-xl flex flex-col max-h-[320px] lg:max-h-[650px]">
+            <div class="flex items-center justify-between pb-3 border-b-2 border-[#FEE500]">
+                <h2 class="text-sm font-extrabold text-[#3C1E1E] flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#E29E38] border border-[#3C1E1E]"></span>
+                    <span id="history-title">계산 기록</span>
+                </h2>
+                <button id="clear-history-btn" onclick="clearHistory()" class="text-xs font-bold text-[#8B735B] hover:text-rose-600 transition-colors">기록 삭제</button>
+            </div>
+            
+            <div id="history-list" class="flex-1 overflow-y-auto mt-3 flex flex-col gap-2 pr-1">
+                <div id="empty-history" class="text-[#8B735B] text-xs text-center my-auto py-8 leading-relaxed">
+                    아직 계산 기록이 없습니다.<br>REPLAY(▲/▼) 키로도 불러올 수 있습니다.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 상태 변수 관리 ---
+        let currentExpression = '';
+        let lastResult = 0;
+        let angleMode = 'DEG'; // 'DEG' 또는 'RAD'
+        let currentLang = 'ko'; // 'ko' | 'en' | 'ja' | 'zh'
+        let isVoiceEnabled = true;
+        let isShiftActive = false;
+        let history = [];
+        let historyIndex = -1;
+        let isJustCalculated = false;
+
+        // 다국어 UI 및 음성 사전
+        const i18n = {
+            ko: {
+                speechLang: 'ko-KR',
+                code: 'KO',
+                brand: '카카오 라이언',
+                slogan: '프렌즈 공학용 계산기',
+                historyTitle: '계산 기록',
+                clearHistory: '기록 삭제',
+                emptyHistory: '아직 계산 기록이 없습니다.<br>REPLAY(▲/▼) 키로도 불러올 수 있습니다.',
+                voiceOn: '음성 ON',
+                voiceOff: '음성 OFF',
+                resultPrefix: '결과는 ',
+                error: '오류입니다',
+                keys: {
+                    '+': '더하기', '-': '빼기', '−': '빼기', '×': '곱하기', '÷': '나누기',
+                    '.': '점', '(': '괄호 열기', ')': '괄호 닫기', '^': '제곱', '^2': '제곱',
+                    '%': '퍼센트', '!': '팩토리얼', 'π': '파이', 'e': '자연상수 이',
+                    'sin(': '사인', 'cos(': '코사인', 'tan(': '탄젠트',
+                    'asin(': '아크사인', 'acos(': '아크코사인', 'atan(': '아크탄젠트',
+                    'log(': '로그', 'ln(': '자연로그', 'sqrt(': '루트', 'abs(': '절댓값',
+                    'DEL': '지우기', 'AC': '전체 지우기', 'SHIFT': '시프트', 'EXE': '계산'
+                }
+            },
+            en: {
+                speechLang: 'en-US',
+                code: 'EN',
+                brand: 'KAKAO RYAN',
+                slogan: 'FRIENDS SCIENTIFIC CALCULATOR',
+                historyTitle: 'History',
+                clearHistory: 'Clear',
+                emptyHistory: 'No calculation history yet.<br>Use REPLAY(▲/▼) to recall.',
+                voiceOn: 'Voice ON',
+                voiceOff: 'Voice OFF',
+                resultPrefix: 'Result is ',
+                error: 'Error',
+                keys: {
+                    '+': 'plus', '-': 'minus', '−': 'minus', '×': 'times', '÷': 'divided by',
+                    '.': 'point', '(': 'open parenthesis', ')': 'close parenthesis', '^': 'power', '^2': 'squared',
+                    '%': 'percent', '!': 'factorial', 'π': 'pi', 'e': 'euler number',
+                    'sin(': 'sine', 'cos(': 'cosine', 'tan(': 'tangent',
+                    'asin(': 'arc sine', 'acos(': 'arc cosine', 'atan(': 'arc tangent',
+                    'log(': 'log', 'ln(': 'natural log', 'sqrt(': 'square root', 'abs(': 'absolute',
+                    'DEL': 'delete', 'AC': 'all clear', 'SHIFT': 'shift', 'EXE': 'equals'
+                }
+            },
+            ja: {
+                speechLang: 'ja-JP',
+                code: 'JA',
+                brand: 'カカオ ライアン',
+                slogan: 'フレンズ関数電卓',
+                historyTitle: '計算履歴',
+                clearHistory: '履歴削除',
+                emptyHistory: 'まだ履歴がありません。<br>REPLAY(▲/▼)キーで呼び出せます。',
+                voiceOn: '音声 ON',
+                voiceOff: '音声 OFF',
+                resultPrefix: '結果は ',
+                error: 'エラーです',
+                keys: {
+                    '+': 'たす', '-': 'ひく', '−': 'ひく', '×': 'かける', '÷': 'わる',
+                    '.': 'てん', '(': 'かっこ', ')': 'とじかっこ', '^': 'じょう', '^2': 'にじょう',
+                    '%': 'パーセント', '!': 'かいじょう', 'π': 'パイ', 'e': 'イー',
+                    'sin(': 'サイン', 'cos(': 'コサイン', 'tan(': 'タンジェント',
+                    'asin(': 'アークサイン', 'acos(': 'アークコサイン', 'atan(': 'アークタンジェント',
+                    'log(': 'ログ', 'ln(': 'エルエヌ', 'sqrt(': 'ルート', 'abs(': 'ぜったいち',
+                    'DEL': 'けす', 'AC': 'オールクリア', 'SHIFT': 'シフト', 'EXE': 'けいさん'
+                }
+            },
+            zh: {
+                speechLang: 'zh-CN',
+                code: 'ZH',
+                brand: 'KAKAO 莱恩',
+                slogan: '科学计算器',
+                historyTitle: '计算记录',
+                clearHistory: '清空记录',
+                emptyHistory: '暂无计算记录。<br>可使用 REPLAY(▲/▼) 键调用。',
+                voiceOn: '语音 ON',
+                voiceOff: '语音 OFF',
+                resultPrefix: '结果是 ',
+                error: '错误',
+                keys: {
+                    '+': '加', '-': '减', '−': '减', '×': '乘', '÷': '除',
+                    '.': '点', '(': '左括号', ')': '右括号', '^': '次方', '^2': '平方',
+                    '%': '百分号', '!': '阶乘', 'π': '派', 'e': '自然常数',
+                    'sin(': '正弦', 'cos(': '余弦', 'tan(': '正切',
+                    'asin(': '反正弦', 'acos(': '反余弦', 'atan(': '反正切',
+                    'log(': '对数', 'ln(': '自然对数', 'sqrt(': '根号', 'abs(': '绝对值',
+                    'DEL': '删除', 'AC': '全部清除', 'SHIFT': '切换', 'EXE': '等于'
+                }
+            }
+        };
+
+        // DOM 요소 참조
+        const mainDisplay = document.getElementById('main-display');
+        const expressionDisplay = document.getElementById('expression-display');
+        const lcdShiftIndicator = document.getElementById('lcd-shift-indicator');
+        const lcdAngleIndicator = document.getElementById('lcd-angle-indicator');
+        const lcdLangIndicator = document.getElementById('lcd-lang-indicator');
+        const lcdToast = document.getElementById('lcd-toast');
+        const btnShift = document.getElementById('btn-shift');
+        const topLedLamp = document.getElementById('top-led-lamp');
+        const historyList = document.getElementById('history-list');
+        const emptyHistory = document.getElementById('empty-history');
+
+        /**
+         * 빨간색 LED 발광 효과 트리거
+         */
+        function triggerLedGlow(btnEl) {
+            if (topLedLamp) {
+                topLedLamp.classList.add('active');
+                setTimeout(() => topLedLamp.classList.remove('active'), 180);
+            }
+            if (btnEl) {
+                btnEl.classList.add('led-glow');
+                setTimeout(() => btnEl.classList.remove('led-glow'), 180);
+            }
+        }
+
+        // 모든 계산기 버튼에 클릭 시 빨간색 LED 발광 이벤트 자동 연결
+        document.querySelectorAll('.c-btn, .f-btn, .replay-btn').forEach(btn => {
+            btn.addEventListener('click', () => triggerLedGlow(btn));
+        });
+
+        // 브라우저 음성 목록 비동기 로드 및 캐싱
+        let cachedVoices = [];
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                cachedVoices = window.speechSynthesis.getVoices();
+            }
+        }
+        loadVoices();
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        // Web Audio API를 이용한 은은한 목탁 효과음 생성
+        let audioCtx = null;
+        function playMoktakSound() {
+            if (!isVoiceEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                // 나무 목탁 특유의 공명 주파수
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(340, now + 0.08);
+
+                gain.gain.setValueAtTime(0.28, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.15);
+            } catch (e) {
+                // 오디오 컨텍스트 제한 시 무시
+            }
+        }
+
+        /**
+         * 음성 출력 (Web Speech API TTS - 남자 스님 목소리 적용)
+         */
+        function speak(text) {
+            if (!isVoiceEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+
+            const langData = i18n[currentLang];
+            const spokenText = langData.keys[text] || text;
+            const utter = new SpeechSynthesisUtterance(String(spokenText));
+            utter.lang = langData.speechLang;
+
+            // 최신 음성 목록 확보
+            const voices = cachedVoices.length > 0 ? cachedVoices : window.speechSynthesis.getVoices();
+            const langPrefix = langData.speechLang.split('-')[0];
+            const matchingVoices = voices.filter(v => v.lang.toLowerCase().startsWith(langPrefix));
+
+            // 각 언어별 주요 남성 보이스 우선 탐색 (여성 보이스 제외)
+            const maleRegex = /injoon|hyunsu|bongjin|gookmin|minsu|minho|inseo|male|man|boy|david|mark|george|guy|daniel|alex|eddy|reed|rocko|otoya|keita|ichiro|kangkang|zhiwei|yunxi|yunyang|yunjian/i;
+            const femaleRegex = /female|woman|heami|sunhi|yuna|sora|jimin|seoyeon|zira|samantha|kyoko|haruka|nanami|yaoyao|xiaoxiao|huihui/i;
+
+            let selectedVoice = matchingVoices.find(v => maleRegex.test(v.name) && !femaleRegex.test(v.name));
+
+            if (selectedVoice) {
+                // 남성 보이스를 찾은 경우: 차분하고 묵직한 남자 스님 톤
+                utter.voice = selectedVoice;
+                utter.pitch = 0.62;
+                utter.rate = 0.78;
+            } else {
+                // 기기에 기본(여성) 보이스만 있는 경우: 저음으로 깊게 낮춰 남성 스님 톤으로 보정
+                if (matchingVoices.length > 0) {
+                    utter.voice = matchingVoices[0];
+                }
+                utter.pitch = 0.30;
+                utter.rate = 0.76;
+            }
+
+            window.speechSynthesis.speak(utter);
+        }
+
+        /**
+         * 음성 ON/OFF 토글
+         */
+        function toggleVoice() {
+            isVoiceEnabled = !isVoiceEnabled;
+            const statusText = document.getElementById('voice-status-text');
+            const btn = document.getElementById('voice-toggle-btn');
+            statusText.textContent = isVoiceEnabled ? i18n[currentLang].voiceOn : i18n[currentLang].voiceOff;
+            btn.classList.toggle('opacity-60', !isVoiceEnabled);
+            showLcdToast(statusText.textContent);
+            if (isVoiceEnabled) speak(i18n[currentLang].voiceOn);
+        }
+
+        /**
+         * 언어 전환 (한국어 / 영어 / 일본어 / 중국어)
+         */
+        function setLanguage(lang) {
+            currentLang = lang;
+            const data = i18n[lang];
+
+            document.getElementById('brand-title').textContent = data.brand;
+            document.getElementById('sub-slogan').textContent = data.slogan;
+            document.getElementById('history-title').textContent = data.historyTitle;
+            document.getElementById('clear-history-btn').textContent = data.clearHistory;
+            document.getElementById('voice-status-text').textContent = isVoiceEnabled ? data.voiceOn : data.voiceOff;
+            lcdLangIndicator.textContent = data.code;
+            emptyHistory.innerHTML = data.emptyHistory;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === lang) {
+                    btn.className = 'lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-[#FEE500] text-[#3C1E1E] border border-[#3C1E1E]';
+                } else {
+                    btn.className = 'lang-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 text-[#3C1E1E] border border-slate-300';
+                }
+            });
+
+            speak(data.brand);
+        }
+
+        /**
+         * SHIFT 모드 토글
+         */
+        function toggleShift() {
+            isShiftActive = !isShiftActive;
+            speak('SHIFT');
+            if (isShiftActive) {
+                lcdShiftIndicator.classList.remove('hidden');
+                btnShift.classList.add('ring-2', 'ring-yellow-300');
+            } else {
+                lcdShiftIndicator.classList.add('hidden');
+                btnShift.classList.remove('ring-2', 'ring-yellow-300');
+            }
+        }
+
+        function resetShift() {
+            if (isShiftActive) {
+                isShiftActive = false;
+                lcdShiftIndicator.classList.add('hidden');
+                btnShift.classList.remove('ring-2', 'ring-yellow-300');
+            }
+        }
+
+        /**
+         * SHIFT 상태에 따라 기본 기능 또는 보조 기능 실행
+         */
+        function handleSmartFunc(normalVal, shiftVal) {
+            if (isShiftActive) {
+                resetShift();
+                if (typeof shiftVal === 'function') {
+                    shiftVal();
+                } else {
+                    appendValue(shiftVal);
+                }
+            } else {
+                appendValue(normalVal);
+            }
+        }
+
+        /**
+         * 각도 모드 전환 (DEG / RAD)
+         */
+        function toggleAngleMode() {
+            angleMode = angleMode === 'DEG' ? 'RAD' : 'DEG';
+            lcdAngleIndicator.textContent = angleMode;
+            showLcdToast(`모드: ${angleMode}`);
+            speak(angleMode);
+        }
+
+        /**
+         * LCD 내부 알림 메시지 표시
+         */
+        function showLcdToast(msg) {
+            lcdToast.textContent = msg;
+            setTimeout(() => {
+                if (lcdToast.textContent === msg) lcdToast.textContent = '';
+            }, 2000);
+        }
+
+        /**
+         * 디스플레이 화면 업데이트
+         */
+        function updateDisplay() {
+            mainDisplay.textContent = currentExpression || '0';
+            mainDisplay.scrollLeft = mainDisplay.scrollWidth;
+        }
+
+        /**
+         * 이전 결과값(Ans) 삽입
+         */
+        function insertAns() {
+            if (isJustCalculated) {
+                currentExpression = '';
+                expressionDisplay.textContent = '';
+                isJustCalculated = false;
+            }
+            currentExpression += String(lastResult);
+            updateDisplay();
+        }
+
+        /**
+         * 숫자 및 연산자 입력 추가
+         */
+        function appendValue(val) {
+            const operators = ['+', '-', '×', '÷', '^', '%', '!', '×10^'];
+            
+            if (isJustCalculated) {
+                if (operators.includes(val)) {
+                    isJustCalculated = false;
+                } else {
+                    currentExpression = '';
+                    expressionDisplay.textContent = '';
+                    isJustCalculated = false;
+                }
+            }
+
+            currentExpression += val;
+            resetShift();
+            updateDisplay();
+            speak(val);
+        }
+
+        /**
+         * 함수 입력 추가
+         */
+        function appendFunc(func) {
+            if (isJustCalculated) {
+                currentExpression = '';
+                expressionDisplay.textContent = '';
+                isJustCalculated = false;
+            }
+            currentExpression += func;
+            resetShift();
+            updateDisplay();
+            speak(func);
+        }
+
+        /**
+         * 전체 초기화 (AC/ON)
+         */
+        function clearAll() {
+            currentExpression = '';
+            expressionDisplay.textContent = '';
+            isJustCalculated = false;
+            resetShift();
+            updateDisplay();
+            speak('AC');
+        }
+
+        /**
+         * 마지막 입력 문자/함수 지우기 (DEL)
+         */
+        function deleteLast() {
+            speak('DEL');
+            if (isJustCalculated) {
+                clearAll();
+                return;
+            }
+            const funcs = ['asin(', 'acos(', 'atan(', 'sqrt(', 'sin(', 'cos(', 'tan(', 'log(', 'ln(', 'abs(', '×10^'];
+            for (const f of funcs) {
+                if (currentExpression.endsWith(f)) {
+                    currentExpression = currentExpression.slice(0, -f.length);
+                    updateDisplay();
+                    return;
+                }
+            }
+            currentExpression = currentExpression.slice(0, -1);
+            updateDisplay();
+        }
+
+        /**
+         * 팩토리얼 계산 헬퍼 함수
+         */
+        function factorial(n) {
+            if (n < 0 || !Number.isInteger(n)) throw new Error('정수만 가능');
+            if (n > 170) throw new Error('범위 초과');
+            if (n === 0 || n === 1) return 1;
+            let result = 1;
+            for (let i = 2; i <= n; i++) result *= i;
+            return result;
+        }
+
+        /**
+         * 수학 함수 환경 (DEG/RAD 반영)
+         */
+        const mathEnv = {
+            sin: (x) => {
+                const rad = angleMode === 'DEG' ? (x * Math.PI) / 180 : x;
+                const val = Math.sin(rad);
+                return Math.abs(val) < 1e-15 ? 0 : val;
+            },
+            cos: (x) => {
+                const rad = angleMode === 'DEG' ? (x * Math.PI) / 180 : x;
+                const val = Math.cos(rad);
+                return Math.abs(val) < 1e-15 ? 0 : val;
+            },
+            tan: (x) => {
+                if (angleMode === 'DEG' && Math.abs(x % 180) === 90) {
+                    throw new Error('Math ERROR');
+                }
+                const rad = angleMode === 'DEG' ? (x * Math.PI) / 180 : x;
+                return Math.tan(rad);
+            },
+            asin: (x) => {
+                if (x < -1 || x > 1) throw new Error('Math ERROR');
+                const res = Math.asin(x);
+                return angleMode === 'DEG' ? (res * 180) / Math.PI : res;
+            },
+            acos: (x) => {
+                if (x < -1 || x > 1) throw new Error('Math ERROR');
+                const res = Math.acos(x);
+                return angleMode === 'DEG' ? (res * 180) / Math.PI : res;
+            },
+            atan: (x) => {
+                const res = Math.atan(x);
+                return angleMode === 'DEG' ? (res * 180) / Math.PI : res;
+            },
+            log: (x) => {
+                if (x <= 0) throw new Error('Math ERROR');
+                return Math.log10(x);
+            },
+            ln: (x) => {
+                if (x <= 0) throw new Error('Math ERROR');
+                return Math.log(x);
+            },
+            sqrt: (x) => {
+                if (x < 0) throw new Error('Math ERROR');
+                return Math.sqrt(x);
+            },
+            abs: (x) => Math.abs(x),
+            fact: factorial
+        };
+
+        /**
+         * 수식 계산 실행 (EXE)
+         */
+        function calculate() {
+            if (!currentExpression.trim()) return;
+            resetShift();
+
+            try {
+                const rawExpr = currentExpression;
+
+                let expr = rawExpr
+                    .replace(/×/g, '*')
+                    .replace(/÷/g, '/')
+                    .replace(/−/g, '-')
+                    .replace(/π/g, '(Math.PI)')
+                    .replace(/e/g, '(Math.E)')
+                    .replace(/\^/g, '**')
+                    .replace(/%/g, '/100');
+
+                expr = expr.replace(/(\d+(?:\.\d+)?|\([^()]+\))!/g, 'mathEnv.fact($1)');
+
+                expr = expr
+                    .replace(/asin\(/g, 'mathEnv.asin(')
+                    .replace(/acos\(/g, 'mathEnv.acos(')
+                    .replace(/atan\(/g, 'mathEnv.atan(')
+                    .replace(/sin\(/g, 'mathEnv.sin(')
+                    .replace(/cos\(/g, 'mathEnv.cos(')
+                    .replace(/tan\(/g, 'mathEnv.tan(')
+                    .replace(/log\(/g, 'mathEnv.log(')
+                    .replace(/ln\(/g, 'mathEnv.ln(')
+                    .replace(/sqrt\(/g, 'mathEnv.sqrt(')
+                    .replace(/abs\(/g, 'mathEnv.abs(');
+
+                const openParens = (expr.match(/\(/g) || []).length;
+                const closeParens = (expr.match(/\)/g) || []).length;
+                if (openParens > closeParens) {
+                    expr += ')'.repeat(openParens - closeParens);
+                }
+
+                const evalFunc = new Function('mathEnv', `return ${expr};`);
+                let result = evalFunc(mathEnv);
+
+                if (!Number.isFinite(result)) {
+                    throw new Error('Math ERROR');
+                }
+
+                result = Number(result.toPrecision(12));
+                const resultStr = String(result);
+
+                addHistory(rawExpr, resultStr);
+                historyIndex = -1;
+
+                expressionDisplay.textContent = rawExpr;
+                currentExpression = resultStr;
+                lastResult = result;
+                isJustCalculated = true;
+                updateDisplay();
+                playMoktakSound();
+                const monkSuffix = currentLang === 'ko' ? ' 이옵니다' : '';
+                speak(i18n[currentLang].resultPrefix + resultStr + monkSuffix);
+
+            } catch (error) {
+                showLcdToast(error.message || 'Syntax ERROR');
+                speak(i18n[currentLang].error);
+            }
+        }
+
+        /**
+         * REPLAY 방향키(▲/▼)로 계산 기록 탐색
+         */
+        function loadHistoryRelative(step) {
+            if (history.length === 0) return;
+            historyIndex = Math.max(-1, Math.min(history.length - 1, historyIndex + step));
+            if (historyIndex === -1) {
+                clearAll();
+            } else {
+                const item = history[historyIndex];
+                expressionDisplay.textContent = item.expr;
+                currentExpression = item.res;
+                isJustCalculated = true;
+                updateDisplay();
+            }
+        }
+
+        /**
+         * 계산 기록 추가 및 렌더링
+         */
+        function addHistory(expr, res) {
+            history.unshift({ expr, res, mode: angleMode });
+            if (history.length > 30) history.pop();
+            renderHistory();
+        }
+
+        function renderHistory() {
+            if (history.length === 0) {
+                emptyHistory.classList.remove('hidden');
+                Array.from(historyList.children).forEach(child => {
+                    if (child.id !== 'empty-history') child.remove();
+                });
+                return;
+            }
+
+            emptyHistory.classList.add('hidden');
+            historyList.innerHTML = '';
+
+            history.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = 'bg-[#FFFDF5] hover:bg-[#FEE500]/30 border border-[#E29E38]/50 rounded-xl p-3 cursor-pointer transition-colors group';
+                div.innerHTML = `
+                    <div class="flex justify-between items-center text-[11px] text-[#8B735B] font-mono mb-1">
+                        <span class="truncate pr-2">${item.expr} =</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#FEE500] text-[#3C1E1E] font-bold">${item.mode}</span>
+                    </div>
+                    <div class="text-right font-mono font-bold text-[#3C1E1E] group-hover:text-[#B8761A] transition-colors truncate">${item.res}</div>
+                `;
+                div.onclick = () => {
+                    currentExpression = item.res;
+                    expressionDisplay.textContent = item.expr;
+                    isJustCalculated = true;
+                    updateDisplay();
+                    speak(item.res);
+                };
+                historyList.appendChild(div);
+            });
+        }
+
+        function clearHistory() {
+            history = [];
+            historyIndex = -1;
+            renderHistory();
+        }
+
+        /**
+         * 키보드 입력 지원
+         */
+        window.addEventListener('keydown', (e) => {
+            const key = e.key;
+            if (/[0-9.]/.test(key)) {
+                appendValue(key);
+            } else if (key === '+') {
+                appendValue('+');
+            } else if (key === '-') {
+                appendValue('-');
+            } else if (key === '*') {
+                appendValue('×');
+            } else if (key === '/') {
+                e.preventDefault();
+                appendValue('÷');
+            } else if (key === '^') {
+                appendValue('^');
+            } else if (key === '(' || key === ')') {
+                appendValue(key);
+            } else if (key === '%') {
+                appendValue('%');
+            } else if (key === '!') {
+                appendValue('!');
+            } else if (key === 'Enter' || key === '=') {
+                e.preventDefault();
+                calculate();
+            } else if (key === 'Backspace') {
+                deleteLast();
+            } else if (key === 'Escape') {
+                clearAll();
+            }
+        });
+    </script>
+</body>
+</html>
